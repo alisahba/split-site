@@ -1,0 +1,26 @@
+/* The game's own look: cream, ink, one loud colour, heavy grotesk, hairline rules. */
+:root { --cream: #F3EEE3; --ink: #121212; --acid: #C8F031; }
+* { box-sizing: border-box; }
+html { background: var(--cream); color: var(--ink); -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0 auto; max-width: 720px; padding: 48px 24px 96px;
+  font: 500 19px/1.5 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+header { display: flex; align-items: center; gap: 16px; margin-bottom: 72px; }
+header img { width: 56px; height: 56px; border-radius: 13px; display: block; }
+header a { color: inherit; text-decoration: none; font-weight: 800; font-size: 22px; }
+header nav { margin-left: auto; display: flex; gap: 20px; font-weight: 700; font-size: 16px; }
+header nav a { font-size: 16px; font-weight: 700; opacity: 0.45; }
+header nav a[aria-current] { opacity: 1; border-bottom: 2px solid var(--ink); }
+h1 { font-size: clamp(56px, 15vw, 112px); line-height: 0.9; letter-spacing: -0.03em; font-weight: 900; margin: 0 0 20px; }
+.lede { font-size: 24px; line-height: 1.3; font-weight: 700; margin: 0 0 56px; max-width: 22em; }
+section { border-top: 1.5px solid var(--ink); padding: 22px 0 26px; }
+h2 { font-size: 22px; line-height: 1.2; font-weight: 800; margin: 0 0 8px; }
+p, ul { margin: 0 0 10px; max-width: 34em; }
+ul { padding-left: 1.1em; }
+li { margin-bottom: 4px; }
+a { color: inherit; text-underline-offset: 3px; }
+.block { display: inline-block; background: var(--ink); color: var(--cream); font-weight: 800; padding: 14px 20px; text-decoration: none; margin-top: 6px; }
+.mark { background: var(--acid); padding: 0 6px; font-weight: 800; }
+.sym { font-weight: 900; white-space: nowrap; }
+footer { border-top: 1.5px solid var(--ink); margin-top: 8px; padding-top: 18px; font-size: 15px; font-weight: 700; opacity: 0.6; }
