@@ -1,0 +1,115 @@
+/* The daily run: the whole screen is the game, as in the app. Sizes are the app's own. */
+/* Laid out normally, not pinned: Safari's own bars then follow the page's colour. */
+html:has(.daily) { height: 100%; overflow: hidden; overscroll-behavior: none; }
+body.daily { position: relative; height: 100vh; height: 100dvh; overflow: hidden; overscroll-behavior: none; background: var(--now, var(--cream)); color: var(--text, var(--ink));
+  -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+[hidden] { display: none !important; }
+#stage, #touch { position: absolute; inset: 0; width: 100%; height: 100%; }
+#touch { touch-action: none; cursor: crosshair; }
+
+.hud { position: absolute; inset: 0; width: 100%; max-width: 680px; margin: 0 auto; pointer-events: none; display: flex; flex-direction: column; transition: color 0.3s ease-in;
+  padding: max(14px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right)) calc(max(14px, env(safe-area-inset-bottom)) + 8px) max(24px, env(safe-area-inset-left)); }
+.hud button { pointer-events: auto; }
+.line { display: flex; align-items: center; gap: 10px; height: 46px; }
+.score { font-size: 44px; line-height: 1; font-weight: 800; }
+.line.practice .score { font-size: 26px; }
+.place { margin-left: auto; font-size: 26px; font-weight: 800; }
+.pause { display: flex; gap: 5px; justify-content: flex-end; align-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+.pause i { width: 5px; height: 17px; background: currentColor; }
+.clock { position: relative; height: 6px; margin-top: 2px; }
+.clock::before, .clock i { content: ""; position: absolute; left: 0; right: 0; top: 1.5px; height: 3px; border-radius: 3px; background: currentColor; }
+.clock::before { opacity: 0.16; }
+.clock i { transform-origin: left; }
+.clock.late i, .clock.late::before { top: 0; height: 6px; }
+.ask { display: flex; align-items: center; gap: 16px; height: 92px; margin-top: 8px; overflow: hidden; }
+.goal { font-size: 84px; line-height: 92px; font-weight: 900; }
+.goal.rise { animation: rise 0.42s cubic-bezier(0.2, 1.25, 0.4, 1); }
+@keyframes rise { from { transform: translateY(92px); } }
+.marks { display: flex; gap: 8px; }
+.marks i { width: 5px; height: 34px; border-radius: 3px; background: currentColor; transform: rotate(20deg); transition: opacity 0.2s, transform 0.25s cubic-bezier(0.3, 1.8, 0.5, 1); }
+.marks.none { visibility: hidden; }
+.marks i.used { opacity: 0.22; transform: rotate(20deg) scale(0.8); }
+.foot { margin-top: auto; }
+.band .verdict { font-size: 40px; line-height: 48px; font-weight: 900; letter-spacing: -0.01em; overflow: hidden; white-space: nowrap; }
+.band .verdict b { display: inline-block; font-weight: inherit; white-space: pre; animation: letter 0.5s cubic-bezier(0.2, 1.5, 0.4, 1) backwards; }
+@keyframes letter { from { transform: translateY(48px); } }
+.band .figures { display: flex; gap: 9px; align-items: baseline; line-height: 1; font-weight: 800; font-variant-numeric: tabular-nums; font-size: 72px; min-height: 1px; }
+.band .figures[data-parts="3"] { font-size: min(50px, 13vw); }
+.band .figures[data-parts="4"] { font-size: min(38px, 10vw); }
+.band .figures i { font-style: normal; opacity: 0.4; }
+/* Without the narrow type the figures are wider, so they are set smaller. */
+.no-narrow .band .figures { font-size: min(60px, 14.5vw); gap: 6px; }
+.no-narrow .band .figures[data-parts="3"] { font-size: min(44px, 9.6vw); }
+.no-narrow .band .figures[data-parts="4"] { font-size: min(34px, 7.2vw); }
+.no-narrow .screen h1 { font-size: clamp(52px, 16vw, 92px); }
+.no-narrow .total { font-size: clamp(96px, 29vw, 150px); }
+.band .points { font-size: 18px; line-height: 26px; height: 26px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.band.in .figures { animation: land 0.6s cubic-bezier(0.2, 1.2, 0.4, 1) 0.08s backwards; }
+.band.in .points { animation: fade 0.3s ease-out 0.3s backwards; }
+.band.out { opacity: 0; transition: opacity 0.2s; }
+@keyframes land { from { transform: translateY(26px); opacity: 0; } }
+@keyframes fade { from { opacity: 0; } }
+.ready { margin-top: 14px; animation: fade 0.3s ease-out 0.5s backwards; }
+
+/* The screens around the game */
+.screen { position: absolute; inset: 0; overflow: auto; background: var(--paper, var(--cream)); color: var(--word, var(--ink)); }
+.column { box-sizing: border-box; width: 100%; max-width: 560px; min-height: 100%; margin: 0 auto; display: flex; flex-direction: column;
+  padding: max(20px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left)); }
+.screen header.top { padding: 0; }
+.screen header.top nav { font-size: 16px; opacity: 0.6; }
+.middle { margin: auto 0; padding: 28px 0; }
+.screen h1 { font-size: clamp(64px, 21vw, 112px); line-height: 0.86; letter-spacing: -0.02em; }
+.cover .lede { margin: 18px 0 0; }
+.kinds { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-top: clamp(22px, 5vh, 44px); }
+.kinds div { text-align: left; }
+.kinds svg { display: block; width: 100%; max-width: 64px; overflow: visible; }
+.kinds b { display: block; margin-top: 12px; font-size: 30px; line-height: 1; font-weight: 900; }
+.screen .block, .ready .block { display: block; width: 100%; text-align: left; font-size: 24px; }
+.screen .block .whole, .screen .block .half, .ready .block .whole, .ready .block .half { padding: 22px 24px; }
+.row { display: flex; justify-content: space-between; width: 100%; padding: 17px 0; margin-top: 12px; border: 0; border-top: 1.5px solid currentColor; background: none; color: inherit;
+  font: inherit; font-size: 20px; line-height: 1.2; font-weight: 800; text-align: left; text-decoration: none; cursor: pointer; }
+.row + .row { margin-top: 0; }
+.row span { font-weight: 700; opacity: 0.6; white-space: nowrap; }
+.row span.full { opacity: 1; font-weight: 800; }
+.note { font-size: 17px; font-weight: 700; }
+.over, .over .block { --paper: var(--ink); --word: var(--cream); }
+.over .block .half, .over .block .whole { background: var(--cream); color: var(--ink); }
+.small { font-size: 22px; line-height: 1.2; letter-spacing: 0; font-weight: 700; margin: 8px 0 0; }
+.total { font-size: clamp(120px, 38vw, 180px); line-height: 0.84; font-weight: 900; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+.streak { margin: 22px 0 0; font-size: 20px; font-weight: 800; opacity: 0.6; }
+.bars { display: flex; align-items: flex-end; gap: 3.4%; height: clamp(110px, 20vh, 170px); margin-top: clamp(24px, 5vh, 48px); }
+.bars div { flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
+.bars i { display: block; width: 100%; min-height: 3px; height: var(--high); background: currentColor; transform-origin: bottom; animation: grow 0.5s cubic-bezier(0.2, 1.25, 0.4, 1) backwards; }
+.bars .blank i { opacity: 0.3; }
+.bars b { font-size: 17px; line-height: 22px; font-weight: 900; flex: none; }
+.bars .missed b { opacity: 0.45; }
+@keyframes grow { from { transform: scaleY(0); } }
+.paused { z-index: 3; }
+.paused h2 { font-size: clamp(72px, 24vw, 112px); line-height: 0.9; margin: 0; }
+.paused .block .half, .paused .block .whole, .ready .block .half, .ready .block .whole { background: var(--word, var(--text)); color: var(--paper, var(--now)); }
+.screen.going { opacity: 0; transition: opacity 0.2s ease-out; pointer-events: none; }
+.plain { position: absolute; inset: auto 24px 24px; }
+
+/* Titles are there at once, hairline-thin, and fill up to their full weight. */
+.ink .inked.filling { animation: ink 0.62s cubic-bezier(0.45, 0, 0.4, 1) backwards; }
+@keyframes ink { from { font-weight: 100; } }
+
+/* A short window (a phone on its side, a small laptop): everything a step smaller. */
+@media (max-height: 640px) {
+  .ask { height: 64px; margin-top: 4px; } .goal { font-size: 58px; line-height: 64px; } .marks i { height: 24px; }
+  .band .verdict { font-size: 28px; line-height: 34px; } .band .figures { font-size: 48px; } .band .figures[data-parts="3"] { font-size: 38px; } .band .figures[data-parts="4"] { font-size: 32px; }
+  .screen h1 { font-size: 64px; } .total { font-size: 110px; } .middle { padding: 14px 0; } .kinds { margin-top: 16px; } .kinds svg { max-width: 44px; } .kinds b { font-size: 24px; margin-top: 8px; }
+  .screen .block .whole, .screen .block .half, .ready .block .whole, .ready .block .half { padding: 14px 20px; } .row { padding: 12px 0; } .bars { height: 90px; margin-top: 18px; } .streak { margin-top: 12px; }
+}
+/* A phone on its side: words on the left, what to press on the right. */
+@media (max-height: 479px) and (orientation: landscape) {
+  .column { max-width: 760px; display: grid; grid-template-columns: 1.15fr 1fr; grid-template-rows: auto 1fr; column-gap: 32px; align-items: end; }
+  .column > header, .column > .small { grid-column: 1 / -1; }
+  .middle { margin: 0; padding: 8px 0 0; } .screen h1 { font-size: 54px; } .cover .lede { font-size: 17px; margin-top: 8px; }
+  .kinds { margin-top: 12px; } .kinds svg { max-width: 32px; } .kinds b { font-size: 20px; margin-top: 5px; }
+  .total { font-size: 84px; } .streak { margin-top: 6px; font-size: 16px; } .bars { height: 70px; margin-top: 12px; }
+  .ready .block { width: 46%; }
+}
+/* An iPad: everything larger, as in the app, so type and shapes stay bold. */
+@media (min-width: 760px) and (min-height: 960px) { .column, .hud { zoom: 1.4; } }
+@media (prefers-reduced-motion: reduce) { .daily *, .daily *::before { animation: none !important; transition: none !important; } }

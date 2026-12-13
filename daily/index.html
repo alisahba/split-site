@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Split daily: ten shapes to cut, the same for everyone</title>
+<meta name="description" content="Ten shapes a day, the same for everyone. Cut each one exactly as asked, against the clock. One try. Free, in your browser, nothing to sign up for.">
+<link rel="canonical" href="https://alisahba.github.io/split-site/daily/">
+<link rel="icon" href="../icon.png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<meta name="theme-color" content="#F3EEE3">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Split">
+<meta property="og:title" content="Split daily: ten shapes, one try">
+<meta property="og:description" content="The same ten shapes for everyone, once a day. How good is your eye?">
+<meta property="og:url" content="https://alisahba.github.io/split-site/daily/">
+<meta property="og:image" content="https://alisahba.github.io/split-site/img/share-daily.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ten bars of different heights on black, under the words Ten shapes a day.">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="stylesheet" href="../style.css?v=5">
+<link rel="stylesheet" href="daily.css?v=5">
+</head>
+<body class="daily">
+
+<canvas id="stage" aria-hidden="true"></canvas>
+<div id="touch" aria-hidden="true"></div>
+
+<!-- In play -->
+<div class="hud" id="hud" hidden>
+  <div class="line">
+    <span class="score tight" id="score">0</span>
+    <span class="place tight" id="place"></span>
+    <button class="pause" id="pause" type="button" aria-label="Pause"><i></i><i></i></button>
+  </div>
+  <div class="clock"><i id="clock"></i></div>
+  <div class="ask"><span class="goal tight" id="goal"></span><span class="marks" id="marks"><i></i><i></i></span></div>
+  <div class="foot">
+    <div class="band" id="band" aria-live="polite">
+      <div class="verdict" id="verdict"></div>
+      <div class="figures tight" id="figures"></div>
+      <div class="points" id="points"></div>
+    </div>
+    <div class="ready" id="ready" hidden><button class="block" id="go" type="button">Start the ten</button></div>
+  </div>
+</div>
+
+<!-- Before -->
+<main class="screen cover" id="cover">
+  <div class="column">
+    <header class="top">
+      <img src="../icon.png" alt="" width="44" height="44">
+      <a class="name" href="../">Split</a>
+      <nav aria-label="Pages"><span id="date"></span></nav>
+    </header>
+    <div class="middle">
+      <h1 class="tight inked">Ten shapes<br>a day.</h1>
+      <p class="lede">The same ten for everyone. One try, against the clock.</p>
+      <div class="kinds" aria-label="What each symbol asks for" id="kinds"></div>
+    </div>
+    <div class="actions">
+      <p class="note" id="trouble" hidden></p>
+      <button class="block" id="play" type="button">Play</button>
+      <a class="row" href="https://apps.apple.com/app/id6839537700">Get the app<span>iPhone and iPad</span></a>
+    </div>
+  </div>
+</main>
+
+<!-- After -->
+<section class="screen over" id="over" hidden>
+  <div class="column">
+    <h2 class="small inked">Today’s ten.</h2>
+    <div class="middle">
+      <div class="total tight" id="total">0</div>
+      <p class="streak" id="streak"></p>
+      <div class="bars" id="bars" role="img"></div>
+    </div>
+    <div class="actions">
+      <button class="block" id="share" type="button">Share</button>
+      <a class="row" href="https://apps.apple.com/app/id6839537700">Get the app<span>122 shapes</span></a>
+      <a class="row" href="../">Home</a>
+    </div>
+  </div>
+</section>
+
+<!-- Paused: the shape is hidden and the clock is held -->
+<section class="screen paused" id="paused" hidden>
+  <div class="column">
+    <div class="middle"><h2 class="tight inked">Paused.</h2></div>
+    <div class="actions">
+      <button class="block" id="resume" type="button">Resume</button>
+      <button class="row" id="sound" type="button">Sound<span>On</span></button>
+    </div>
+  </div>
+</section>
+
+<noscript><p class="plain">The daily run needs JavaScript. <a href="../">Back to Split</a></p></noscript>
+<script src="../engine.js?v=5"></script>
+<script src="daily.js?v=5"></script>
+</body>
+</html>

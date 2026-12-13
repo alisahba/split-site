@@ -19,11 +19,11 @@
 <meta property="og:image" content="https://alisahba.github.io/split-site/img/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Bold flat shapes in bright colours, one of them being cut by a thin line.">
+<meta property="og:image:alt" content="Cut it in half: a black flower on yellow, cut in two.">
 <meta property="og:locale" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
 
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=5">
 
 <script type="application/ld+json">
 {
@@ -53,7 +53,7 @@
     { "@type": "Question", "name": "How do I play Split?",
       "acceptedAnswer": { "@type": "Answer", "text": "A shape appears with a symbol. Swipe across the shape to cut it. ÷2 means two equal parts, ÷3 and ÷4 mean three or four equal parts (two cuts), ⅓ and ¼ mean cut one piece of that size off. The game then shows each piece as a percentage of the whole." } },
     { "@type": "Question", "name": "What is the daily run in Split?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Ten shapes, the same for everyone, once a day. There are no lives: every shape is played and a miss scores nothing. You get one attempt." } },
+      "acceptedAnswer": { "@type": "Answer", "text": "Ten shapes, the same for everyone, once a day. There are no lives: every shape is played and a miss scores nothing. You get one attempt. You can play it in the app or in a browser." } },
     { "@type": "Question", "name": "Is Split free?",
       "acceptedAnswer": { "@type": "Answer", "text": "Yes. Split is free, with no ads, no purchases and nothing to sign up for." } },
     { "@type": "Question", "name": "Does Split collect any data?",
@@ -66,18 +66,19 @@
 <body class="live">
 
 <div class="stage" id="stage">
+  <canvas id="cut" aria-hidden="true"></canvas>
   <div class="wrap" style="display:block; min-height:0">
     <header class="top">
       <img src="icon.png" alt="" width="44" height="44">
       <a class="name" href="./">Split</a>
-      <nav aria-label="Pages"><a href="#support">Support</a><a href="privacy.html">Privacy</a></nav>
+      <nav aria-label="Pages"><a href="daily/">Daily</a><a href="#support">Support</a><a href="privacy.html">Privacy</a></nav>
     </header>
   </div>
   <main class="wrap">
     <div class="pitch">
       <div>
-        <h1>Cut it<br>in half.</h1>
-        <p class="lede">Go on. Drag a line across the shape. Split tells you how far off you were, to a tenth of a percent.</p>
+        <h1 class="tight">Cut it<br>in half.</h1>
+        <p class="lede">Go on. One line, right across the shape. Split tells you how far off you were, to a tenth of a percent.</p>
       </div>
       <div class="cta">
         <a class="block store" href="https://apps.apple.com/app/id6839537700">Get Split on the App Store</a>
@@ -88,12 +89,12 @@
 
     <div class="board">
       <div class="rule"></div>
-      <div class="goal" aria-hidden="true">÷2</div>
-      <canvas id="cut" role="img" aria-label="A shape to cut in half. Drag a line across it with a finger or the mouse."></canvas>
+      <div class="goal tight" aria-hidden="true">÷2</div>
+      <div class="area" id="area" role="img" aria-label="A shape to cut in half. Drag a line across it with a finger or the mouse."></div>
       <div class="result" aria-live="polite">
-        <div class="hint" id="hint">÷2 means two equal parts.</div>
+        <div class="hint" id="hint">÷2 means two equal parts. Drag a line across.</div>
         <div class="verdict" id="verdict"></div>
-        <div class="numbers" id="numbers"></div>
+        <div class="numbers tight" id="numbers"></div>
       </div>
       <button class="again" id="again" type="button" hidden>Another shape</button>
     </div>
@@ -102,14 +103,14 @@
 
 <section class="band">
   <div class="wrap">
-    <h2>That was the easy one.</h2>
+    <h2 class="tight">That was the easy one.</h2>
     <p class="lede">In the game the symbol changes, and it is the only instruction you get. One swipe per cut.</p>
     <div class="asks">
-      <div><b>÷2</b><span>Two equal parts.</span></div>
-      <div><b>÷3</b><span>Three equal parts. Two cuts.</span></div>
-      <div><b>÷4</b><span>Four equal parts. Two cuts.</span></div>
-      <div><b>⅓</b><span>Cut a third off.</span></div>
-      <div><b>¼</b><span>Cut a quarter off.</span></div>
+      <div><b class="tight">÷2</b><span>Two equal parts.</span></div>
+      <div><b class="tight">÷3</b><span>Three equal parts. Two cuts.</span></div>
+      <div><b class="tight">÷4</b><span>Four equal parts. Two cuts.</span></div>
+      <div><b class="tight">⅓</b><span>Cut a third off.</span></div>
+      <div><b class="tight">¼</b><span>Cut a quarter off.</span></div>
     </div>
   </div>
 </section>
@@ -117,49 +118,54 @@
 <section class="band dark">
   <div class="wrap two">
     <div>
-      <h2>Then it gets harder.</h2>
+      <h2 class="tight">Then it<br>gets harder.</h2>
       <p class="lede">It starts with a circle. It doesn't stay one.</p>
     </div>
     <div>
-      <p>More than a hundred shapes, each odder than the last. Less time. Less room for error. Later they start to move, and then they start to disappear.</p>
+      <p>122 shapes, in a new order every run, the easier ones first. Less time as you go. Less room for error.</p>
       <p>Get close and you score. Get it <span class="mark">perfect</span> and you score double and win a life back. Miss by too much and you lose one. You have three.</p>
     </div>
   </div>
+  <img class="sheet" src="img/shapes.jpg" width="2000" height="857" alt="Forty of the shapes in Split on black, some of them already cut in two." loading="lazy">
 </section>
 
-<section class="band">
+<section class="band yellow">
   <div class="wrap two">
     <div>
-      <h2>Ten shapes a day.</h2>
-      <p class="lede">The daily run: the same ten shapes for everyone, once a day. One attempt.</p>
+      <h2 class="tight">Ten shapes<br>a day.</h2>
+      <p class="lede">The daily run: the same ten shapes for everyone, once a day. One try.</p>
+      <p style="margin-top:28px"><a class="block" href="daily/">Play today's ten</a></p>
     </div>
     <div>
-      <p>No lives and no second go. Every shape is played, and a miss scores nothing. Then see where you landed against everyone else on the day's leaderboard.</p>
-      <p>Send your best cut to a friend as a picture. They will say they could do better.</p>
+      <p>Play it here, on any phone or computer, or in the app. There are no lives: every shape is played, and a miss scores nothing.</p>
+      <p>In the app you also see where you came on the day's leaderboard, and every day you play is kept as its own ten bars.</p>
     </div>
   </div>
 </section>
 
 <section class="band">
   <div class="wrap">
-    <h2>What it looks like.</h2>
-    <p class="lede">Flat colour, heavy type, a new palette for every shape.</p>
+    <h2 class="tight">What it looks like.</h2>
+    <p class="lede">Flat colour, heavy type, new colours for every shape.</p>
   </div>
   <div class="wrap">
-    <div class="shots" tabindex="0" aria-label="Screenshots of Split">
-      <img src="img/01-cut-it-in-half.jpg" width="598" height="1300" alt="Split on an iPhone: the phone itself is cut in two under the words Cut it in half." loading="lazy">
-      <img src="img/02-how-it-works.jpg" width="598" height="1300" alt="How Split works: a shape, a symbol, and a line drawn across the shape with one swipe." loading="lazy">
-      <img src="img/03-what-it-asks.jpg" width="598" height="1300" alt="The five goals in Split: two, three or four equal parts, a third off and a quarter off." loading="lazy">
-      <img src="img/04-it-gets-harder.jpg" width="598" height="1300" alt="Later shapes in Split: odder outlines that are harder to judge." loading="lazy">
-      <img src="img/05-perfect.jpg" width="598" height="1300" alt="A perfect cut in Split, with both pieces measured at exactly fifty percent." loading="lazy">
-      <img src="img/06-daily.jpg" width="598" height="1300" alt="The daily run in Split: ten shapes, the same for everyone, with its own leaderboard." loading="lazy">
+    <div class="shots" tabindex="0" role="group" aria-label="Pictures of Split">
+      <img src="img/v11-01-cut-it-in-half.jpg" width="598" height="1300" alt="A black flower on green, cut in two. Dead on: 50.0 and 50.0." loading="lazy">
+      <img src="img/v11-02-one-swipe.jpg" width="598" height="1300" alt="One swipe, no undo: a thin line being drawn across a cream shape on blue." loading="lazy">
+      <img src="img/v11-03-then-in-four.jpg" width="598" height="1300" alt="A four-petal shape on red, cut into four equal parts of 25.0 each." loading="lazy">
+      <img src="img/v11-04-levels.jpg" width="598" height="1300" alt="122 shapes, a new order every run: fifty of the shapes on a grid." loading="lazy">
+      <img src="img/v11-05-daily.jpg" width="598" height="1300" alt="The end of a daily run: a score of 858 and ten bars, one for each shape." loading="lazy">
+      <img src="img/v11-06-your-eye.jpg" width="598" height="1300" alt="Your eye, measured: where your half really lands, and how far off each kind of cut usually is." loading="lazy">
     </div>
     <ul class="facts">
-      <li>More than a hundred shapes</li>
+      <li>122 shapes, a new order every run</li>
       <li>Five kinds of cut</li>
-      <li>A new run every day</li>
+      <li>Ten shapes a day, the same for everyone</li>
+      <li>Your eye: how far off you usually are, kept on your phone</li>
       <li>Game Center leaderboards and achievements</li>
+      <li>Widgets for the home screen and the Lock Screen</li>
       <li>Sound and haptics that tell you how close you were</li>
+      <li>The icon in four colours</li>
       <li>No ads. No purchases. No account.</li>
     </ul>
     <p style="margin-top:28px">
@@ -171,7 +177,7 @@
 
 <section class="band" id="support">
   <div class="wrap text" style="margin-left:auto;margin-right:auto;max-width:1120px">
-    <h2>Support.</h2>
+    <h2 class="tight">Support.</h2>
     <p class="lede" style="margin-bottom:28px">If something isn't working, or isn't clear, it's probably here.</p>
     <div class="faq text">
       <div>
@@ -190,11 +196,24 @@
       </div>
       <div>
         <h3>My swipe did nothing.</h3>
-        <p>A swipe has to cross the shape and divide it. A swipe that misses the shape, or is very short, is ignored and costs nothing. Only one finger counts: a second finger on the screen is ignored.</p>
+        <p>The cut is the line you draw, so it has to run right across the shape, from outside one edge to outside the other. A line that stops inside the shape, or misses it, cuts nothing and costs nothing. One finger draws at a time.</p>
       </div>
       <div>
         <h3>What is the daily run?</h3>
         <p>Ten shapes, the same for everyone, once a day. There are no lives: every shape is played and a miss scores nothing. You get one attempt, and it is spent the moment you start, so leaving halfway keeps the score you had. A new run arrives at midnight by your phone's own clock.</p>
+        <p>The app counts the days you play in a row, and Month shows every day you have played.</p>
+      </div>
+      <div>
+        <h3>Is the daily run here the same as the one in the app?</h3>
+        <p>The shapes, the cuts and the scoring are the same. The score you get here stays in this browser: it doesn't go on the leaderboard or count in the app. If you close the page in the middle of a shape, that shape is missed and you can carry on from the next one.</p>
+      </div>
+      <div>
+        <h3>What is Your eye?</h3>
+        <p>What the game has learned from your cuts: where your half really lands, how far off you usually are, and which of the 122 shapes you have cut. A kind of cut shows its figure once you have made ten of them. It never leaves your phone.</p>
+      </div>
+      <div>
+        <h3>The reminder doesn't arrive.</h3>
+        <p>It comes at six in the evening, and only on a day you haven't played the daily run. Check that Reminder is on in the game's Settings, and that your phone allows notifications from Split.</p>
       </div>
       <div>
         <h3>The leaderboard asks me to sign in.</h3>
@@ -202,11 +221,11 @@
       </div>
       <div>
         <h3>How do I turn off sound or vibration?</h3>
-        <p>Choose Settings on the first screen, or pause during a run. Sound also follows your phone's silent switch.</p>
+        <p>Choose Settings on the first screen, or pause during a run. With your phone on silent the game makes no sound. Press the volume up button while you play if you want to hear it anyway.</p>
       </div>
       <div>
         <h3>I lost my best score.</h3>
-        <p>Your best score is kept on your phone. Deleting the game removes it. Scores already on a Game Center leaderboard stay there.</p>
+        <p>Your best score is kept on your phone. Deleting the game removes it, and so does Reset best in Settings. Scores already on a Game Center leaderboard stay there.</p>
       </div>
       <div>
         <h3>Something else?</h3>
@@ -225,6 +244,7 @@
   </div>
 </footer>
 
-<script src="cut.js" defer></script>
+<script src="engine.js?v=5"></script>
+<script src="cut.js?v=5"></script>
 </body>
 </html>
